@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Golden Gate Scavenger Hunt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,600;6..96,700;6..96,900&family=Bodoni+Moda:ital,opsz,wght@1,6..96,400;1,6..96,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --velvet: #2b0f38;
+    --velvet-deep: #1e0a29;
+    --velvet-card: #3a1749;
+    --gold: #e9b64d;
+    --gold-bright: #f6d788;
+    --gold-dim: #a67c2e;
+    --fuchsia: #e84a9b;
+    --cream: #f8efdd;
+    --cream-dim: #cbb9a8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--velvet-deep);
+    background-image:
+      radial-gradient(ellipse 120% 60% at 50% -10%, #4a1d5e 0%, transparent 60%),
+      radial-gradient(ellipse 80% 40% at 50% 110%, #3d1450 0%, transparent 55%);
+    color: var(--cream);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    letter-spacing: 0.01em;
+  }
+
+  .frame {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 20px 80px;
+  }
+
+  /* ---------- Header ---------- */
+  header {
+    text-align: center;
+    padding: 56px 0 36px;
+    position: relative;
+  }
+
+  .crown {
+    font-size: 44px;
+    line-height: 1;
+    display: block;
+    margin-bottom: 18px;
+    filter: drop-shadow(0 0 18px rgba(233, 182, 77, 0.45));
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.42em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 20px;
+  }
+
+  h1 {
+    font-family: 'Bodoni Moda', serif;
+    font-weight: 900;
+    font-size: clamp(42px, 9vw, 72px);
+    line-height: 0.98;
+    letter-spacing: 0.01em;
+    background: linear-gradient(175deg, var(--gold-bright) 20%, var(--gold) 55%, var(--gold-dim) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 22px;
+  }
+
+  h1 .amp {
+    display: block;
+    
+    font-weight: 400;
+    font-size: 0.42em;
+    -webkit-text-fill-color: var(--cream);
+    letter-spacing: 0.12em;
+    margin-top: 10px;
+  }
+
+  .rule {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    justify-content: center;
+    margin: 26px 0 18px;
+  }
+  .rule::before, .rule::after {
+    content: "";
+    height: 1px;
+    width: 90px;
+    background: linear-gradient(90deg, transparent, var(--gold-dim));
+  }
+  .rule::after { background: linear-gradient(90deg, var(--gold-dim), transparent); }
+  .rule span { color: var(--fuchsia); font-size: 13px; letter-spacing: 0.3em; }
+
+  .venue {
+    font-size: 13px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--cream-dim);
+    line-height: 2;
+  }
+  .venue b { color: var(--cream); font-weight: 500; }
+
+  /* ---------- Team + progress ---------- */
+  .court-panel {
+    background: linear-gradient(180deg, rgba(233,182,77,0.10), rgba(233,182,77,0.03));
+    border: 1px solid rgba(233,182,77,0.35);
+    border-radius: 4px;
+    padding: 26px 24px 30px;
+    margin: 10px 0 44px;
+    text-align: center;
+  }
+
+  .court-panel label {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+    font-weight: 500;
+  }
+
+  #teamName {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(233,182,77,0.4);
+    color: var(--cream);
+    font-family: 'Bodoni Moda', serif;
+    
+    font-size: 24px;
+    text-align: center;
+    padding: 6px 10px;
+    width: min(100%, 380px);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  #teamName:focus { border-bottom-color: var(--gold-bright); }
+  #teamName::placeholder { color: rgba(248,239,221,0.3); }
+
+  .tally {
+    margin-top: 26px;
+    font-family: 'Bodoni Moda', serif;
+    font-size: 17px;
+    letter-spacing: 0.04em;
+  }
+  .tally b {
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--gold-bright);
+    padding: 0 4px;
+  }
+
+  .sash-track {
+    height: 10px;
+    margin-top: 16px;
+    background: rgba(0,0,0,0.35);
+    border: 1px solid rgba(233,182,77,0.25);
+    border-radius: 5px;
+    overflow: hidden;
+  }
+  .sash-fill {
+    height: 100%;
+    width: 0%;
+    background: repeating-linear-gradient(-45deg, var(--fuchsia), var(--fuchsia) 8px, #c22e7e 8px, #c22e7e 16px);
+    transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  #finale {
+    display: none;
+    margin-top: 20px;
+    font-family: 'Bodoni Moda', serif;
+    
+    font-size: 19px;
+    color: var(--gold-bright);
+  }
+  #finale.shown { display: block; animation: rise 0.7s ease both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  /* ---------- Sections ---------- */
+  .act {
+    font-family: 'Bodoni Moda', serif;
+    
+    font-weight: 400;
+    font-size: 15px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--fuchsia);
+    text-align: center;
+    margin: 48px 0 6px;
+  }
+  .act-sub {
+    text-align: center;
+    font-size: 13px;
+    color: var(--cream-dim);
+    margin-bottom: 24px;
+  }
+
+  /* ---------- Item cards ---------- */
+  .item {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 18px;
+    align-items: start;
+    background: linear-gradient(180deg, rgba(58,23,73,0.75), rgba(43,15,56,0.75));
+    border: 1px solid rgba(233,182,77,0.18);
+    border-left: 3px solid rgba(233,182,77,0.35);
+    border-radius: 3px;
+    padding: 20px 22px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    transition: border-color 0.25s, background 0.25s, transform 0.15s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .item:hover { border-color: rgba(233,182,77,0.5); }
+  .item:active { transform: scale(0.995); }
+  .item:focus-visible {
+    outline: 2px solid var(--gold-bright);
+    outline-offset: 2px;
+  }
+
+  .seal {
+    width: 48px;
+    height: 48px;
+    border: 1.5px solid var(--gold-dim);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    color: transparent;
+    transition: all 0.3s;
+    margin-top: 2px;
+    background: rgba(0,0,0,0.25);
+  }
+
+  .item.done {
+    border-left-color: var(--gold-bright);
+    background: linear-gradient(180deg, rgba(233,182,77,0.14), rgba(58,23,73,0.8));
+  }
+  .item.done .seal {
+    color: var(--velvet-deep);
+    background: linear-gradient(160deg, var(--gold-bright), var(--gold));
+    border-color: var(--gold-bright);
+    box-shadow: 0 0 16px rgba(233,182,77,0.4);
+  }
+  .item.done .item-title { color: var(--gold-bright); }
+
+  .item-title {
+    font-family: 'Bodoni Moda', serif;
+    font-weight: 700;
+    font-size: 21px;
+    letter-spacing: 0.02em;
+    margin-bottom: 6px;
+    transition: color 0.3s;
+  }
+
+  .item-desc {
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--cream-dim);
+    font-weight: 300;
+  }
+  .item-desc b { color: var(--cream); font-weight: 500; }
+
+  .lore {
+    margin-top: 8px;
+    font-size: 13px;
+    
+    color: #f6a8ce;
+    line-height: 1.5;
+  }
+
+  /* ---------- Rules footer ---------- */
+  .decree {
+    margin-top: 52px;
+    border-top: 1px solid rgba(233,182,77,0.25);
+    padding-top: 28px;
+    text-align: center;
+  }
+  .decree h2 {
+    font-family: 'Bodoni Moda', serif;
+    
+    font-weight: 400;
+    font-size: 16px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+  .decree p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--cream-dim);
+    max-width: 520px;
+    margin: 0 auto 10px;
+  }
+  .decree .motto {
+    margin-top: 22px;
+    font-family: 'Bodoni Moda', serif;
+    
+    font-size: 16px;
+    color: var(--cream);
+  }
+
+  @media (max-width: 480px) {
+    .item { grid-template-columns: 44px 1fr; gap: 14px; padding: 16px 16px; }
+    .seal { width: 40px; height: 40px; font-size: 18px; }
+    .item-title { font-size: 19px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="frame">
+
+  <header>
+    <span class="crown">👑</span>
+    <p class="eyebrow">Imperial Court of San Francisco</p>
+    <h1>Golden Gate<br>Scavenger Hunt
+      <span class="amp">for the Stepdown of the Golden Gate Titleholders</span>
+    </h1>
+    <div class="rule"><span>✦ ✦ ✦</span></div>
+    <p class="venue"><b>Dolores Park</b> · Sunday · 45 minutes on the clock</p>
+  </header>
+
+  <div class="court-panel">
+    <label for="teamName">Enter your house name</label>
+    <input type="text" id="teamName" placeholder="The House of ..." autocomplete="off">
+    <p class="tally"><b id="count">0</b> of <b>15</b> titles conferred</p>
+    <div class="sash-track"><div class="sash-fill" id="sash"></div></div>
+    <p id="finale">Long live the court. Report to the judges for your crowning.</p>
+  </div>
+
+  <p class="act">Act I · The Park</p>
+  <p class="act-sub">All photos must include at least three team members unless noted.</p>
+
+  <div id="list-park"></div>
+
+  <p class="act">Act II · The Court</p>
+  <p class="act-sub">Performative numbers. Commit to the bit.</p>
+
+  <div id="list-court"></div>
+
+  <p class="act">Act III · The Perimeter</p>
+  <p class="act-sub">One block beyond the park, no further.</p>
+
+  <div id="list-edge"></div>
+
+  <div class="decree">
+    <h2>Rules of the Realm</h2>
+    <p>One phone per team holds all photos. Check items off here as you go, then present your evidence to the judges' panel at the finish. The judges' word is final, glamorous, and subject to bribery by compliments only.</p>
+    <p>Ask before photographing strangers or their dogs. Stay glamorous, stay hydrated.</p>
+    <p class="motto">"United we stand, divided they catch us one by one." — José Sarria</p>
+  </div>
+
+</div>
+
+<script>
+  const ITEMS = {
+    park: [
+      { id: "hydrant", title: "The Golden Hydrant", desc: "<b>Team photo touching the gold fire hydrant</b> at Church & 20th. It kept the water flowing through the 1906 fire and gets a fresh coat of gold every April." },
+      { id: "bell", title: "Ring the Bell", desc: "<b>Photo saluting the Mexican Liberty Bell</b> on the Dolores Street side, a replica of the bell Hidalgo rang in 1810.", lore: "The Mission's Latino lineage runs through this park, and through the Court itself." },
+      { id: "beach", title: "Gay Beach", desc: "<b>Photo of the team lounging</b> on the upper slope near Church & 20th like it's a Sunday in 1978.", lore: "Decades of queer sunbathing: dykes, trans folks, and queer people of color, long before the rainbow flags went corporate." },
+      { id: "trans", title: "The March", desc: "<b>Photo of the team marching in formation</b> down a path toward Dolores Street.", lore: "The Trans March has stepped off from this park every Pride Friday since 2004." },
+      { id: "rally", title: "The Rally", desc: "<b>Photo recreating a rally:</b> one member on a bench as soapbox, the rest cheering.", lore: "The Dyke March has gathered on this lawn every Pride Saturday since 1993." },
+      { id: "hunky", title: "Hunky Jesus", desc: "<b>Strike the pose.</b> Full tableau, arms out, maximum reverence.", lore: "The Sisters of Perpetual Indulgence have held their Easter celebration on this stage for years." },
+      { id: "slide", title: "The Slide", desc: "<b>One member mid-slide</b> on the Helen Diller super slide, rest of team cheering from below." },
+      { id: "dog", title: "Good Dog", desc: "<b>Photo with a dog mid-fetch or mid-zoomies.</b> Ask the owner first. Charm is mandatory." },
+      { id: "jchurch", title: "Catch the J", desc: "<b>Photo with a J-Church streetcar</b> passing through the park. They run every ten minutes or so. Patience, darlings." }
+    ],
+    court: [
+      { id: "coronation", title: "The Coronation", desc: "<b>Crown a teammate</b> with something found or improvised while the rest of the team performs a full court bow. Bonus point if a stranger joins as courtier." },
+      { id: "united", title: "United We Stand", desc: "<b>Photo of the team linking arms</b> with the downtown skyline behind you.", lore: "José Sarria, founder of the Imperial Court: \"United we stand, divided they catch us one by one.\"" },
+      { id: "toast", title: "Nelly Queens Toast", desc: "<b>Photo of the whole team raising a toast,</b> arms high, drinks or imaginary drinks aloft.", lore: "Sarria closed every night at the Black Cat leading the room in \"God Save Us Nelly Queens.\"" }
+    ],
+    edge: [
+      { id: "dolores", title: "Mission Dolores", desc: "<b>Photo with the basilica facade,</b> two blocks north at 16th. The oldest building in San Francisco, and the name behind the neighborhood, the street, and the park." },
+      { id: "tower", title: "The Tower", desc: "<b>Photo with Mission High's ornate tower</b> in frame. Bonus point: name a famous alum for the judges." },
+      { id: "birite", title: "The Line", desc: "<b>Photo with the Bi-Rite Creamery line</b> on 18th Street. No purchase required, no cutting permitted." }
+    ]
+  };
+
+  const KEY = "gg-hunt-v1";
+  const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
+  const total = Object.values(ITEMS).flat().length;
+
+  function render(sectionId, items) {
+    const wrap = document.getElementById(sectionId);
+    items.forEach(it => {
+      const el = document.createElement("div");
+      el.className = "item" + (saved[it.id] ? " done" : "");
+      el.setAttribute("role", "checkbox");
+      el.setAttribute("tabindex", "0");
+      el.setAttribute("aria-checked", saved[it.id] ? "true" : "false");
+      el.dataset.id = it.id;
+      el.innerHTML = `
+        <div class="seal">♛</div>
+        <div>
+          <div class="item-title">${it.title}</div>
+          <div class="item-desc">${it.desc}</div>
+          ${it.lore ? `<div class="lore">${it.lore}</div>` : ""}
+        </div>`;
+      const toggle = () => {
+        saved[it.id] = !saved[it.id];
+        if (!saved[it.id]) delete saved[it.id];
+        localStorage.setItem(KEY, JSON.stringify(saved));
+        el.classList.toggle("done");
+        el.setAttribute("aria-checked", el.classList.contains("done") ? "true" : "false");
+        update();
+      };
+      el.addEventListener("click", toggle);
+      el.addEventListener("keydown", e => {
+        if (e.key === " " || e.key === "Enter") { e.preventDefault(); toggle(); }
+      });
+      wrap.appendChild(el);
+    });
+  }
+
+  function update() {
+    const n = Object.keys(saved).filter(k => k !== "_team").length;
+    document.getElementById("count").textContent = n;
+    document.getElementById("sash").style.width = (n / total * 100) + "%";
+    document.getElementById("finale").classList.toggle("shown", n === total);
+  }
+
+  const teamInput = document.getElementById("teamName");
+  teamInput.value = saved._team || "";
+  teamInput.addEventListener("input", () => {
+    saved._team = teamInput.value;
+    localStorage.setItem(KEY, JSON.stringify(saved));
+  });
+
+  render("list-park", ITEMS.park);
+  render("list-court", ITEMS.court);
+  render("list-edge", ITEMS.edge);
+  update();
+</script>
+</body>
+</html>
