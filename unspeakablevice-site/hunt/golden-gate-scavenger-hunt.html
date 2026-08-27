@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Golden Gate Scavenger Hunt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,600;6..96,700;6..96,900&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --velvet: #2b0f38;
+    --velvet-deep: #1e0a29;
+    --velvet-card: #3a1749;
+    --gold: #e9b64d;
+    --gold-bright: #f6d788;
+    --gold-dim: #a67c2e;
+    --fuchsia: #e84a9b;
+    --pink-lore: #f6a8ce;
+    --cream: #f8efdd;
+    --cream-dim: #cbb9a8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--velvet-deep);
+    background-image:
+      radial-gradient(ellipse 120% 60% at 50% -10%, #4a1d5e 0%, transparent 60%),
+      radial-gradient(ellipse 80% 40% at 50% 110%, #3d1450 0%, transparent 55%);
+    color: var(--cream);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    letter-spacing: 0.01em;
+  }
+
+  .frame {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 20px 80px;
+  }
+
+  /* ---------- Header ---------- */
+  header {
+    text-align: center;
+    padding: 56px 0 36px;
+    position: relative;
+  }
+
+  .bridge-hero {
+    width: 64px;
+    height: auto;
+    display: block;
+    margin: 0 auto 20px;
+    color: var(--gold);
+    filter: drop-shadow(0 0 16px rgba(233, 182, 77, 0.45));
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.42em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 20px;
+  }
+
+  h1 {
+    margin-bottom: 22px;
+  }
+
+  .lockup {
+    display: block;
+    width: min(100%, 440px);
+    height: auto;
+    margin: 0 auto;
+    filter: drop-shadow(0 2px 14px rgba(233, 182, 77, 0.22));
+  }
+
+  h1 .amp {
+    display: block;
+    font-family: 'Jost', sans-serif;
+    font-weight: 500;
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--cream);
+    margin-top: 16px;
+  }
+
+  .rule {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    justify-content: center;
+    margin: 26px 0 18px;
+  }
+  .rule::before, .rule::after {
+    content: "";
+    height: 1px;
+    width: 90px;
+    background: linear-gradient(90deg, transparent, var(--gold-dim));
+  }
+  .rule::after { background: linear-gradient(90deg, var(--gold-dim), transparent); }
+  .rule span { color: var(--fuchsia); font-size: 13px; letter-spacing: 0.3em; }
+
+  .venue {
+    font-size: 13px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--cream-dim);
+    line-height: 2;
+  }
+  .venue b { color: var(--cream); font-weight: 500; }
+
+  /* ---------- Team + timer + progress ---------- */
+  .court-panel {
+    background: linear-gradient(180deg, rgba(233,182,77,0.10), rgba(233,182,77,0.03));
+    border: 1px solid rgba(233,182,77,0.35);
+    border-radius: 4px;
+    padding: 26px 24px 30px;
+    margin: 10px 0 44px;
+    text-align: center;
+  }
+
+  .court-panel label {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+    font-weight: 500;
+  }
+
+  #teamName {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(233,182,77,0.4);
+    color: var(--cream);
+    font-family: 'Bodoni Moda', serif;
+    font-size: 24px;
+    text-align: center;
+    padding: 6px 10px;
+    width: min(100%, 380px);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  #teamName:focus { border-bottom-color: var(--gold-bright); }
+  #teamName::placeholder { color: rgba(248,239,221,0.3); }
+
+  .timer {
+    margin-top: 26px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(233,182,77,0.2);
+  }
+  #clock {
+    font-family: 'Bodoni Moda', serif;
+    font-weight: 700;
+    font-size: 46px;
+    letter-spacing: 0.04em;
+    color: var(--gold-bright);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+  #clock.expired { color: var(--fuchsia); }
+  #startBtn {
+    margin-top: 14px;
+    background: linear-gradient(160deg, var(--gold-bright), var(--gold));
+    color: var(--velvet-deep);
+    border: none;
+    border-radius: 3px;
+    font-family: 'Jost', sans-serif;
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    padding: 12px 26px;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.2s;
+  }
+  #startBtn:hover { box-shadow: 0 0 18px rgba(233,182,77,0.4); }
+  #startBtn:active { transform: scale(0.97); }
+  #startBtn:focus-visible { outline: 2px solid var(--cream); outline-offset: 2px; }
+  #resetBtn {
+    display: none;
+    margin: 12px auto 0;
+    background: none;
+    border: none;
+    color: var(--cream-dim);
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  #timeUp {
+    display: none;
+    margin-top: 12px;
+    font-family: 'Bodoni Moda', serif;
+    font-size: 17px;
+    color: var(--fuchsia);
+  }
+
+  .tally {
+    margin-top: 26px;
+    font-family: 'Bodoni Moda', serif;
+    font-size: 17px;
+    letter-spacing: 0.04em;
+  }
+  .tally b {
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--gold-bright);
+    padding: 0 4px;
+  }
+
+  .sash-track {
+    height: 10px;
+    margin-top: 16px;
+    background: rgba(0,0,0,0.35);
+    border: 1px solid rgba(233,182,77,0.25);
+    border-radius: 5px;
+    overflow: hidden;
+  }
+  .sash-fill {
+    height: 100%;
+    width: 0%;
+    background: repeating-linear-gradient(-45deg, var(--fuchsia), var(--fuchsia) 8px, #c22e7e 8px, #c22e7e 16px);
+    transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  #finale {
+    display: none;
+    margin-top: 20px;
+    font-family: 'Bodoni Moda', serif;
+    font-size: 19px;
+    color: var(--gold-bright);
+  }
+  #finale.shown { display: block; animation: rise 0.7s ease both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  /* ---------- Sections ---------- */
+  .act {
+    font-family: 'Bodoni Moda', serif;
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--fuchsia);
+    text-align: center;
+    margin: 48px 0 6px;
+  }
+  .act-sub {
+    text-align: center;
+    font-size: 13px;
+    color: var(--cream-dim);
+    margin-bottom: 24px;
+  }
+
+  /* ---------- Item cards ---------- */
+  .item {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 18px;
+    align-items: start;
+    background: linear-gradient(180deg, rgba(58,23,73,0.75), rgba(43,15,56,0.75));
+    border: 1px solid rgba(233,182,77,0.18);
+    border-left: 3px solid rgba(233,182,77,0.35);
+    border-radius: 3px;
+    padding: 20px 22px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    transition: border-color 0.25s, background 0.25s, transform 0.15s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .item:hover { border-color: rgba(233,182,77,0.5); }
+  .item:active { transform: scale(0.995); }
+  .item:focus-visible {
+    outline: 2px solid var(--gold-bright);
+    outline-offset: 2px;
+  }
+
+  .seal {
+    width: 48px;
+    height: 48px;
+    border: 1.5px solid var(--gold-dim);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: transparent;
+    transition: all 0.3s;
+    margin-top: 2px;
+    background: rgba(0,0,0,0.25);
+  }
+  .seal svg {
+    width: 27px;
+    height: auto;
+    display: block;
+  }
+
+  .item.done {
+    border-left-color: var(--gold-bright);
+    background: linear-gradient(180deg, rgba(233,182,77,0.14), rgba(58,23,73,0.8));
+  }
+  .item.done .seal {
+    color: var(--velvet-deep);
+    background: linear-gradient(160deg, var(--gold-bright), var(--gold));
+    border-color: var(--gold-bright);
+    box-shadow: 0 0 16px rgba(233,182,77,0.4);
+  }
+  .item.done .item-title { color: var(--gold-bright); }
+
+  .item-title {
+    font-family: 'Bodoni Moda', serif;
+    font-weight: 700;
+    font-size: 21px;
+    letter-spacing: 0.02em;
+    margin-bottom: 6px;
+    transition: color 0.3s;
+  }
+
+  .item-desc {
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--cream-dim);
+    font-weight: 300;
+  }
+  .item-desc b { color: var(--cream); font-weight: 500; }
+
+  .lore {
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--pink-lore);
+    line-height: 1.5;
+  }
+
+  /* ---------- Rules footer ---------- */
+  .decree {
+    margin-top: 52px;
+    border-top: 1px solid rgba(233,182,77,0.25);
+    padding-top: 28px;
+    text-align: center;
+  }
+  .decree h2 {
+    font-family: 'Bodoni Moda', serif;
+    font-weight: 600;
+    font-size: 16px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+  .decree p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--cream-dim);
+    max-width: 520px;
+    margin: 0 auto 10px;
+  }
+  .decree .motto {
+    margin-top: 22px;
+    font-family: 'Bodoni Moda', serif;
+    font-size: 16px;
+    color: var(--cream);
+  }
+
+  @media (max-width: 480px) {
+    .item { grid-template-columns: 44px 1fr; gap: 14px; padding: 16px 16px; }
+    .seal { width: 40px; height: 40px; }
+    .seal svg { width: 22px; }
+    .item-title { font-size: 19px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="bridge" viewBox="0 0 25 25">
+      <path fill="currentColor" d="M24.7203 20.977C24.2563 20.583 23.7223 20.289 23.1553 20.092V14.69C23.5933 14.754 24.0323 14.814 24.4803 14.85V13.827C21.2303 13.552 18.2663 12.478 15.8543 10.857V5.549C17.4593 8.995 20.5593 11.81 24.4803 13.424V12.35C19.9573 10.368 16.6713 6.683 15.8543 2.321V0.5C15.8543 0.224 15.6303 0 15.3543 0H14.2163C13.9403 0 13.7163 0.224 13.7163 0.5V2.282H9.92027C9.82427 1.762 9.76027 1.235 9.73627 0.698V0.5C9.73627 0.224 9.51227 0 9.23627 0H7.13927C6.86327 0 6.63927 0.224 6.63927 0.5V0.533C6.51627 4.752 4.10327 8.499 0.397265 10.949V12.124C1.14427 11.668 1.84327 11.16 2.49527 10.614V18.076C1.63027 18.422 0.833265 18.937 0.149265 19.608C-0.0477346 19.801 -0.0497346 20.118 0.143265 20.315C0.337265 20.512 0.654265 20.514 0.850265 20.321C2.00027 19.191 3.52327 18.568 5.13727 18.568C7.48227 18.568 9.61026 19.92 10.6313 22.02C9.98526 22.57 9.45627 23.266 9.11127 24.083C9.00427 24.337 9.12327 24.63 9.37827 24.738C9.44127 24.764 9.50726 24.777 9.57226 24.777C9.76626 24.777 9.95227 24.663 10.0333 24.471C10.7483 22.781 12.3953 21.689 14.2313 21.689C15.7653 21.689 17.1883 22.455 18.0363 23.737C18.1873 23.967 18.4973 24.032 18.7283 23.879C18.9583 23.727 19.0223 23.416 18.8703 23.187C18.7133 22.949 18.5343 22.731 18.3463 22.523C19.0673 21.467 20.2703 20.816 21.5563 20.816C22.4773 20.816 23.3703 21.144 24.0733 21.739C24.2833 21.919 24.5993 21.894 24.7773 21.681C24.9563 21.471 24.9313 21.154 24.7203 20.977ZM18.5803 13.448V20.831C18.2093 21.115 17.8833 21.456 17.6033 21.84C17.0783 21.437 16.4863 21.134 15.8523 20.941V12.064C16.7073 12.592 17.6193 13.056 18.5803 13.448ZM9.73627 5.151C10.1883 6.215 10.7733 7.224 11.4893 8.158H9.73627V5.151ZM8.73627 18.564C8.38727 18.359 8.02027 18.186 7.63927 18.043V1H8.73627V18.564ZM9.73627 10.297H13.4813C13.8623 10.637 14.2633 10.96 14.6803 11.268C14.6313 11.284 14.5813 11.299 14.5263 11.299H13.7153V16.456H9.73627V10.297ZM13.7153 4.42V4.422H14.5263C14.8023 4.422 15.0263 4.646 15.0263 4.922C15.0263 5.198 14.8023 5.422 14.5263 5.422H13.7153V8.159H12.7943C11.8213 7.028 11.0473 5.772 10.5213 4.42H13.7153ZM3.49527 17.766V9.704C4.85027 8.361 5.92227 6.811 6.63927 5.118V17.747C6.15027 17.641 5.65127 17.568 5.13827 17.568C4.57727 17.568 4.02827 17.641 3.49527 17.766ZM9.73627 19.263V18.594H13.7153V18.596H14.5263C14.8023 18.596 15.0263 18.82 15.0263 19.096C15.0263 19.372 14.8023 19.596 14.5263 19.596H13.7153V20.728C12.9053 20.803 12.1393 21.052 11.4563 21.446C11.0223 20.6 10.4403 19.859 9.73627 19.263ZM19.5803 20.243V13.828C20.4073 14.113 21.2703 14.336 22.1543 14.511V19.868C21.9563 19.843 21.7583 19.815 21.5563 19.815C20.8663 19.815 20.1963 19.969 19.5803 20.243Z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="frame">
+
+  <header>
+    <svg class="bridge-hero" viewBox="0 0 25 25" role="img" aria-label="Golden Gate Bridge"><use href="#bridge"/></svg>
+    <p class="eyebrow">Imperial Court of San Francisco</p>
+    <h1>
+      <svg class="lockup" viewBox="0 0 1359 663" role="img" aria-label="Golden Gate Scavenger Hunt">
+        <defs>
+        <linearGradient id="lockupGold" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0.2" stop-color="#f6d788"/>
+          <stop offset="0.55" stop-color="#e9b64d"/>
+          <stop offset="1" stop-color="#a67c2e"/>
+        </linearGradient>
+      </defs>
+        
+<path d="M1102.44 6.09155H1189.63L1266.53 141.248L1267.29 140.487V30.4579C1267.29 23.2241 1265.01 13.706 1258.54 6.09155H1358.29C1351.81 13.706 1349.53 23.2241 1349.53 30.4579V252.801C1349.53 260.034 1351.81 269.552 1358.29 277.167H1271.1L1194.19 137.441L1193.43 138.203V252.801C1193.43 260.034 1195.72 269.552 1202.19 277.167H1102.44C1108.91 269.552 1111.2 260.034 1111.2 252.801V30.4579C1111.2 23.2241 1108.91 13.706 1102.44 6.09155Z" fill="url(#lockupGold)"/>
+<path d="M921.977 6.09155H1090.26V87.9472C1078.07 82.2363 1061.32 80.7134 1050.66 80.7134H1012.97V109.268H1035.81C1044.95 109.268 1053.71 107.364 1062.08 103.938V176.275C1053.71 172.849 1044.95 170.945 1036.19 170.945H1012.97V202.545H1050.66C1061.32 202.545 1078.07 201.022 1090.26 195.311V277.167H921.977C928.449 270.314 930.733 260.034 930.733 252.801V30.4579C930.733 23.2241 928.449 13.3253 921.977 6.09155Z" fill="url(#lockupGold)"/>
+<path d="M694.307 252.801V0C701.541 5.71085 709.156 8.75665 719.435 8.75665C729.715 8.75665 761.315 0 784.92 0C855.734 0 913.224 68.5303 913.224 138.203C913.224 217.013 855.734 277.167 784.92 277.167H685.551C692.023 269.552 694.307 260.034 694.307 252.801ZM776.544 82.2363V194.931C809.667 194.931 830.987 171.326 830.987 139.726C830.987 103.176 808.525 82.2363 776.544 82.2363Z" fill="url(#lockupGold)"/>
+<path d="M526.279 6.09155H629.836C623.364 13.706 621.08 23.2241 621.08 30.4579V202.545H646.969C654.583 202.545 669.812 202.164 680.472 196.453V277.167H526.279C532.752 269.552 535.036 260.034 535.036 252.801V30.4579C535.036 23.2241 532.752 13.706 526.279 6.09155Z" fill="url(#lockupGold)"/>
+<path d="M376.914 0C454.582 0 514.355 65.1038 514.355 141.629C514.355 218.155 454.962 283.259 376.914 283.259C299.627 283.259 239.473 218.535 239.473 141.629C239.473 65.1038 299.246 0 376.914 0ZM325.516 141.629C325.516 173.229 347.598 197.215 376.914 197.215C406.991 197.215 428.312 172.468 428.312 141.629C428.312 114.598 410.798 86.0436 376.533 86.0436C348.74 86.0436 325.516 109.648 325.516 141.629Z" fill="url(#lockupGold)"/>
+<path d="M134.396 0C145.436 0 152.67 3.0458 162.188 3.0458C168.661 3.0458 176.656 2.66508 184.27 0V102.795C171.706 94.0388 154.955 86.0436 140.106 86.0436C107.745 86.0436 86.0436 111.933 86.0436 142.391C86.0436 173.991 109.268 197.215 139.345 197.215C146.959 197.215 152.29 195.692 156.477 192.646V171.326H129.065C125.639 171.326 119.167 172.087 114.217 173.991V108.506C119.167 110.41 125.639 111.171 129.065 111.171H234.145V220.439C234.145 226.531 236.049 234.145 240.998 243.663C213.967 269.933 174.752 283.259 136.68 283.259C58.6315 283.259 0 217.393 0 140.487C0 64.723 60.1544 0 134.396 0Z" fill="url(#lockupGold)"/>
+<path d="M921.791 286.092H1090.07V367.947C1077.89 362.236 1061.14 360.713 1050.48 360.713H1012.78V389.268H1035.63C1044.76 389.268 1053.52 387.364 1061.9 383.938V456.275C1053.52 452.849 1044.76 450.945 1036.01 450.945H1012.78V482.545H1050.48C1061.14 482.545 1077.89 481.022 1090.07 475.311V557.167H921.791C928.263 550.314 930.548 540.034 930.548 532.801V310.458C930.548 303.224 928.263 293.325 921.791 286.092Z" fill="url(#lockupGold)"/>
+<path d="M735.998 286.092H924.076V366.044C916.08 361.856 904.278 360.713 897.044 360.713H873.059V532.801C873.059 540.034 875.343 549.552 881.815 557.167H778.258C784.731 549.552 787.015 540.034 787.015 532.801V360.713H763.029C755.796 360.713 743.993 361.856 735.998 366.044V286.092Z" fill="url(#lockupGold)"/>
+<path d="M570.386 286.092H673.943L763.413 531.278C767.601 542.319 772.55 549.933 779.784 557.167H670.135C672.039 552.979 672.8 547.649 672.8 542.699C672.8 533.943 669.755 527.09 667.09 518.333H592.468C588.28 525.948 585.995 535.085 585.995 543.08C585.995 547.268 587.138 552.598 590.183 555.263V557.167H479.773C489.672 547.649 494.622 533.181 499.571 519.475L574.954 315.027C576.477 310.458 578.762 302.843 578.762 298.275C578.762 292.183 575.335 289.137 570.386 286.092ZM629.779 372.516H628.256L611.123 455.894H647.673L629.779 372.516Z" fill="url(#lockupGold)"/>
+<path d="M397.921 280C408.962 280 416.196 283.046 425.714 283.046C432.186 283.046 440.181 282.665 447.796 280V382.795C435.232 374.039 418.48 366.044 403.632 366.044C371.27 366.044 349.569 391.933 349.569 422.391C349.569 453.991 372.793 477.215 402.87 477.215C410.485 477.215 415.815 475.692 420.003 472.646V451.326H392.591C389.164 451.326 382.692 452.087 377.743 453.991V388.506C382.692 390.41 389.164 391.171 392.591 391.171H497.671V500.439C497.671 506.531 499.574 514.145 504.524 523.663C477.492 549.933 438.278 563.259 400.205 563.259C322.157 563.259 263.525 497.393 263.525 420.487C263.525 344.723 323.68 280 397.921 280Z" fill="url(#lockupGold)"/>
+<path d="M1135.04 581.906V568.722H1178.3V581.906H1165.25V661.138H1148.09V581.906H1135.04Z" fill="#f8efdd"/>
+<path d="M1092.3 661.138L1072.46 601.362V661.138H1058.51V568.722H1075.66L1090.38 616.594V568.722H1104.33V661.138H1092.3Z" fill="#f8efdd"/>
+<path d="M1004.7 647.442C1008.54 647.442 1011.1 645.01 1011.1 638.482V568.722H1025.18V639.378C1025.18 654.866 1016.09 662.29 1003.03 662.29C990.362 662.29 981.146 654.866 981.146 639.378V568.722H998.427V638.482C998.427 645.01 1000.73 647.442 1004.7 647.442Z" fill="#f8efdd"/>
+<path d="M899.809 661.138V568.722H916.961V606.866H930.529V568.722H947.809V661.138H930.529V620.05H916.961V661.138H899.809Z" fill="#f8efdd"/>
+<path d="M796.011 620.434V661.138H778.859V568.722H800.491C815.467 568.722 826.859 576.786 826.859 594.45C826.859 604.434 822.635 611.602 816.235 615.954L827.371 661.138H809.451L800.491 620.306C799.851 620.434 796.651 620.434 796.011 620.434ZM798.187 581.394H796.011V608.53H798.187C805.739 608.53 809.963 604.05 809.963 595.09C809.963 585.874 805.611 581.394 798.187 581.394Z" fill="#f8efdd"/>
+<path d="M708.01 661.138V568.722H746.922V581.906H725.162V606.866H740.522V620.05H725.162V647.954H747.818V661.138H708.01Z" fill="#f8efdd"/>
+<path d="M651.725 648.338C656.717 648.338 658.765 641.042 658.765 631.57V627.602H651.725V614.802H675.277V661.138H666.957L664.141 650.77C661.453 657.554 657.101 662.29 649.421 662.29C633.421 662.29 625.613 643.858 625.613 614.93C625.613 586.13 633.421 567.57 652.493 567.57C665.293 567.57 674.637 577.682 674.893 597.906H658.381C657.997 585.746 656.077 581.266 651.853 581.266C646.477 581.266 643.917 588.946 643.917 612.37V617.234C643.917 640.914 646.349 648.338 651.725 648.338Z" fill="#f8efdd"/>
+<path d="M581.726 661.138L561.886 601.362V661.138H547.934V568.722H565.086L579.806 616.594V568.722H593.758V661.138H581.726Z" fill="#f8efdd"/>
+<path d="M477.084 661.138V568.722H515.996V581.906H494.236V606.866H509.596V620.05H494.236V647.954H516.892V661.138H477.084Z" fill="#f8efdd"/>
+<path d="M412.664 661.138L395.896 568.722H413.304L423.032 629.65L432.632 568.722H446.968L430.2 661.138H412.664Z" fill="#f8efdd"/>
+<path d="M323.797 661.138L338.389 568.722H360.021L374.485 661.138H357.589L354.517 639.506H340.437L337.365 661.138H323.797ZM342.229 626.578H352.597L347.349 590.226L342.229 626.578Z" fill="#f8efdd"/>
+<path d="M268.167 610.834V618.642C268.167 640.914 270.343 648.594 275.463 648.594C279.303 648.594 281.095 644.114 281.479 631.954H297.735C297.607 652.178 288.263 662.29 275.847 662.29C257.287 662.29 249.863 643.73 249.863 614.93C249.863 586.13 257.287 567.57 275.847 567.57C288.263 567.57 297.607 577.682 297.735 597.906H281.479C281.095 585.746 279.303 581.266 275.463 581.266C270.343 581.266 268.167 588.946 268.167 610.834Z" fill="#f8efdd"/>
+<path d="M198.01 662.29C183.418 662.29 174.586 652.178 175.482 633.746H190.97C190.714 643.474 192.634 649.362 198.01 649.362C201.978 649.362 204.154 646.162 204.154 640.658C204.154 626.322 176.506 613.01 176.506 590.482C176.506 578.322 184.826 567.57 199.162 567.57C214.138 567.57 221.178 577.938 220.538 594.066H205.434C205.562 585.362 204.154 580.114 199.034 580.114C195.194 580.114 193.146 583.698 193.146 588.434C193.146 602.77 221.05 616.082 221.05 638.61C221.05 651.41 212.346 662.29 198.01 662.29Z" fill="#f8efdd"/>
+
+      </svg>
+      <span class="amp">For the Stepdown of the Golden Gate Titleholders</span>
+    </h1>
+    <div class="rule"><span>&#10038; &#10038; &#10038;</span></div>
+    <p class="venue"><b>Dolores Park</b> &middot; Sunday &middot; 45 minutes on the clock</p>
+  </header>
+
+  <div class="court-panel">
+    <label for="teamName">Enter your house name</label>
+    <input type="text" id="teamName" placeholder="The House of ..." autocomplete="off">
+
+    <div class="timer">
+      <div id="clock">45:00</div>
+      <button id="startBtn">Start the clock</button>
+      <button id="resetBtn">Reset timer</button>
+      <p id="timeUp">Time's up. Present yourselves to the judges.</p>
+    </div>
+
+    <p class="tally"><b id="count">0</b> of <b>15</b> Golden Gates conferred</p>
+    <div class="sash-track"><div class="sash-fill" id="sash"></div></div>
+    <p id="finale">Long live the court. Report to the judges for your crowning.</p>
+  </div>
+
+  <p class="act">Act I &middot; The Park</p>
+  <p class="act-sub">All photos must include at least three team members unless noted.</p>
+
+  <div id="list-park"></div>
+
+  <p class="act">Act II &middot; The Court</p>
+  <p class="act-sub">Performative numbers. Commit to the bit.</p>
+
+  <div id="list-court"></div>
+
+  <p class="act">Act III &middot; The Perimeter</p>
+  <p class="act-sub">One block beyond the park, no further.</p>
+
+  <div id="list-edge"></div>
+
+  <div class="decree">
+    <h2>Rules of the Realm</h2>
+    <p>One phone per team holds all photos. Check items off here as you go, then present your evidence to the judges' panel at the finish. The judges' word is final, glamorous, and subject to bribery by compliments only.</p>
+    <p>Ask before photographing strangers or their dogs. Stay glamorous, stay hydrated.</p>
+    <p class="motto">"United we stand, divided they catch us one by one." &mdash; Jos&eacute; Sarria</p>
+  </div>
+
+</div>
+
+<script>
+  const ITEMS = {
+    park: [
+      { id: "hydrant", title: "The Golden Shower", desc: "<b>Team photo touching the gold fire hydrant</b> at Church & 20th. It kept the water flowing through the 1906 fire and gets a fresh coat of gold every April." },
+      { id: "bell", title: "Ring My Bell", desc: "<b>Photo saluting the Mexican Liberty Bell</b> on the Dolores Street side, a replica of the bell Hidalgo rang in 1810.", lore: "The Mission's Latino lineage runs through this park, and through the Court itself." },
+      { id: "beach", title: "The Fruit Shelf", desc: "<b>Photo of the team lounging</b> on the upper slope near Church & 20th like it's a Sunday in 1978.", lore: "Decades of queer sunbathing: dykes, trans folks, and queer people of color, long before the rainbow flags went corporate." },
+      { id: "trans", title: "March for the Pink, White, and Blue", desc: "<b>Photo of the team marching in formation</b> down a path toward Dolores Street.", lore: "The Trans March has stepped off from this park every Pride Friday since 2004." },
+      { id: "rally", title: "Dyke March Realness", desc: "<b>Photo recreating a rally:</b> one member on a bench as soapbox, the rest cheering.", lore: "The Dyke March has gathered on this lawn every Pride Saturday since 1993." },
+      { id: "hunky", title: "Like A Prayer", desc: "<b>Strike a Hunky Jesus pose.</b> Full tableau, arms out, maximum reverence.", lore: "The Sisters of Perpetual Indulgence have held their Easter celebration on this stage for years." },
+      { id: "slide", title: "Slide into his DMs", desc: "<b>One member mid-slide</b> on the Helen Diller super slide, rest of team cheering from below." },
+      { id: "dog", title: "Puppy Play", desc: "<b>Photo with a dog mid-fetch or mid-zoomies.</b> Ask the owner first. Charm is mandatory." },
+      { id: "jchurch", title: "Public (transit) Play", desc: "<b>Photo with a J-Church streetcar</b> passing through the park. They run every ten minutes or so. Patience, darlings." }
+    ],
+    court: [
+      { id: "coronation", title: "Not an Empress, But a Queen", desc: "<b>Crown a teammate</b> with something found or improvised while the rest of the team performs a full court bow. Bonus point if a stranger joins as courtier." },
+      { id: "united", title: "United We Stand", desc: "<b>Photo of the team linking arms</b> with the downtown skyline behind you.", lore: "Jos\u00e9 Sarria, founder of the Imperial Court: \"United we stand, divided they catch us one by one.\"" },
+      { id: "toast", title: "A Toast to Nelly Queens", desc: "<b>Photo of the whole team raising a toast,</b> arms high, drinks or imaginary drinks aloft.", lore: "Sarria closed every night at the Black Cat leading the room in \"God Save Us Nelly Queens.\"" }
+    ],
+    edge: [
+      { id: "dolores", title: "Age before Beauty", desc: "<b>Photo with the Mission Dolores basilica facade,</b> two blocks north at 16th. The oldest building in San Francisco, and the name behind the neighborhood, the street, and the park." },
+      { id: "tower", title: "Reading is Fundamental", desc: "<b>Photo of a book with Mission High's ornate tower in the background.</b> Bonus point: name a famous literary alum for the judges." },
+      { id: "birite", title: "My Public Awaits", desc: "<b>Photo with the Bi-Rite Creamery line</b> on 18th Street. No purchase required, no cutting permitted." }
+    ]
+  };
+
+  const KEY = "gg-hunt-v1";
+  const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
+  const total = Object.values(ITEMS).flat().length;
+  const save = () => localStorage.setItem(KEY, JSON.stringify(saved));
+
+  const BRIDGE = '<svg viewBox="0 0 25 25" aria-hidden="true"><use href="#bridge"/></svg>';
+
+  function render(sectionId, items) {
+    const wrap = document.getElementById(sectionId);
+    items.forEach(it => {
+      const el = document.createElement("div");
+      el.className = "item" + (saved[it.id] ? " done" : "");
+      el.setAttribute("role", "checkbox");
+      el.setAttribute("tabindex", "0");
+      el.setAttribute("aria-checked", saved[it.id] ? "true" : "false");
+      el.dataset.id = it.id;
+      el.innerHTML = `
+        <div class="seal">${BRIDGE}</div>
+        <div>
+          <div class="item-title">${it.title}</div>
+          <div class="item-desc">${it.desc}</div>
+          ${it.lore ? `<div class="lore">${it.lore}</div>` : ""}
+        </div>`;
+      const toggle = () => {
+        saved[it.id] = !saved[it.id];
+        if (!saved[it.id]) delete saved[it.id];
+        save();
+        el.classList.toggle("done");
+        el.setAttribute("aria-checked", el.classList.contains("done") ? "true" : "false");
+        update();
+      };
+      el.addEventListener("click", toggle);
+      el.addEventListener("keydown", e => {
+        if (e.key === " " || e.key === "Enter") { e.preventDefault(); toggle(); }
+      });
+      wrap.appendChild(el);
+    });
+  }
+
+  function update() {
+    const n = Object.keys(saved).filter(k => !k.startsWith("_")).length;
+    document.getElementById("count").textContent = n;
+    document.getElementById("sash").style.width = (n / total * 100) + "%";
+    document.getElementById("finale").classList.toggle("shown", n === total);
+  }
+
+  /* ---------- Team name ---------- */
+  const teamInput = document.getElementById("teamName");
+  teamInput.value = saved._team || "";
+  teamInput.addEventListener("input", () => {
+    saved._team = teamInput.value;
+    save();
+  });
+
+  /* ---------- Timer ---------- */
+  const DURATION = 45 * 60 * 1000;
+  const clockEl = document.getElementById("clock");
+  const startBtn = document.getElementById("startBtn");
+  const resetBtn = document.getElementById("resetBtn");
+  const timeUpEl = document.getElementById("timeUp");
+  let tick = null;
+
+  function fmt(ms) {
+    const s = Math.max(0, Math.ceil(ms / 1000));
+    return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+  }
+
+  function renderClock() {
+    const remaining = DURATION - (Date.now() - saved._start);
+    clockEl.textContent = fmt(remaining);
+    if (remaining <= 0) {
+      clockEl.classList.add("expired");
+      timeUpEl.style.display = "block";
+      clearInterval(tick);
+    }
+  }
+
+  function runTimer() {
+    startBtn.style.display = "none";
+    resetBtn.style.display = "block";
+    renderClock();
+    tick = setInterval(renderClock, 500);
+  }
+
+  startBtn.addEventListener("click", () => {
+    saved._start = Date.now();
+    save();
+    runTimer();
+  });
+
+  resetBtn.addEventListener("click", () => {
+    if (!confirm("Reset the clock? The court forgives nothing twice.")) return;
+    delete saved._start;
+    save();
+    clearInterval(tick);
+    clockEl.textContent = "45:00";
+    clockEl.classList.remove("expired");
+    timeUpEl.style.display = "none";
+    resetBtn.style.display = "none";
+    startBtn.style.display = "inline-block";
+  });
+
+  render("list-park", ITEMS.park);
+  render("list-court", ITEMS.court);
+  render("list-edge", ITEMS.edge);
+  update();
+  if (saved._start) runTimer();
+</script>
+</body>
+</html>
