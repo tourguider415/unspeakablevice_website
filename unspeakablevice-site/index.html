@@ -4,12 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Unspeakable Vice — Queer History Walking Tours of San Francisco</title>
-  <meta name="description" content="A queer history research project retelling San Francisco's stories block by block. Walking tours of North Beach, the Tenderloin, and the Castro.">
+  <meta name="description" content="A queer history research project retelling San Francisco’s stories block by block. Walking tours of North Beach, the Tenderloin, and the Castro.">
   <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#000000">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Unspeakable Vice">
   <meta property="og:title" content="Unspeakable Vice">
   <meta property="og:description" content="A queer history research project retelling stories block by block.">
-  <meta property="og:image" content="/assets/photos/home-hero.jpg">
   <meta property="og:url" content="https://unspeakablevice.tours/">
+  <meta property="og:image" content="https://unspeakablevice.tours/assets/og/og-unspeakable-vice.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Unspeakable Vice mark over an archival photograph of women in a parlor, some in suits and bowler hats.">
+  <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -19,13 +32,15 @@
       <img src="/assets/logo-mark.svg" alt="">
       <span class="logo-text">Unspeakable<br>Vice</span>
     </a>
+    <p class="hero-label" aria-hidden="true"><span>Walking tours</span><span>A trilogy · 1770–1989</span></p>
     <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav class="site-nav" id="nav" aria-label="Main">
       <ul>
         <li><a href="/tours/north-beach/">Unspeakable Vice: North Beach</a></li>
         <li><a href="/tours/valley-of-the-queens/">Valley of the Queens: Tenderloin &amp; Polk</a></li>
         <li><a href="/tours/castro-on-fire/">Castro on Fire: Castro</a></li>
-        <li><a href="/about/">About</a></li>
+        <li class="nav-self"><a href="https://listen.unspeakablevice.tours/">Self-guided audio tours</a></li>
+        <li class="nav-about"><a href="/about/">About</a></li>
       </ul>
     </nav>
   </header>
@@ -36,8 +51,8 @@
     </div>
 
     <section class="statement">
-      <h1 class="hook">A queer history research project retelling stories block by block</h1>
-      <p class="measure">Because no one hands you a history book when you come out and unless you study it in college, much of queer history can be difficult to discover.</p>
+      <h1 class="hook">A queer history research project retelling stories block by&nbsp;block</h1>
+      <p class="measure">Because no one hands you a history book when you come out and unless you study it in college, much of queer history can be difficult to&nbsp;discover.</p>
       <a class="btn-outline" href="/about/">Learn more</a>
     </section>
 
@@ -50,22 +65,52 @@
     <section class="section" id="tours">
       <h2 class="display">Walking tours</h2>
       <div class="intro-row">
-        <p class="measure">A trilogy of San Francisco gayborhoods sharing lesser known figures, feats, and challenges from the 1700s through to present day.</p>
+        <p class="measure">A trilogy of San Francisco gayborhoods sharing lesser known figures, feats, and challenges from the 1700s through to present&nbsp;day.</p>
       </div>
-      <div class="tour-logos">
-        <a href="/tours/north-beach/" aria-label="Unspeakable Vice: North Beach tour"><img class="tilt" src="/assets/logos/unspeakable-wordmark.svg" alt="Unspeakable Vice"></a>
-        <a href="/tours/valley-of-the-queens/" aria-label="Valley of the Queens tour"><img src="/assets/logos/valley-queens.svg" alt="Valley of the Queens"></a>
-        <a href="/tours/castro-on-fire/" aria-label="Castro on Fire tour"><img src="/assets/logos/castro-on-fire.svg" alt="Castro on Fire: A Queer Resistance Walking Tour"></a>
+      <div class="tour-cards">
+        <a class="tour-card tour-card--nb" href="/tours/north-beach/">
+          <span class="tour-card__meta"><span>01 · North Beach</span><span>1770–1961</span></span>
+          <span class="tour-card__logo"><img class="tilt" src="/assets/logos/unspeakable-wordmark.svg" alt="Unspeakable Vice: North Beach"></span>
+          <span class="tour-card__line">Two-spirit refuge, a Harlem Renaissance headliner on Broadway, and the Black Cat.</span>
+          <span class="tour-card__photo" aria-hidden="true"><img src="/assets/photos/nb-hero.jpg" alt=""></span>
+        </a>
+        <a class="tour-card tour-card--vq" href="/tours/valley-of-the-queens/">
+          <span class="tour-card__meta"><span>02 · Tenderloin &amp; Polk</span><span>1945–1983</span></span>
+          <span class="tour-card__logo"><img src="/assets/logos/valley-queens.svg" alt="Valley of the Queens"></span>
+          <span class="tour-card__line">Street queens, hustlers, and ministers define queer resistance.</span>
+          <span class="tour-card__photo" aria-hidden="true"><img src="/assets/photos/vq-hero.jpg" alt=""></span>
+        </a>
+        <a class="tour-card tour-card--co" href="/tours/castro-on-fire/">
+          <span class="tour-card__meta"><span>03 · The Castro</span><span>1979–1989</span></span>
+          <span class="tour-card__logo"><img src="/assets/logos/castro-on-fire.svg" alt="Castro on Fire: A Queer Resistance Walking Tour"></span>
+          <span class="tour-card__line">A plague and two police riots, answered with the same refusal.</span>
+          <span class="tour-card__photo" aria-hidden="true"><img src="/assets/photos/castro-hero.jpg" alt=""></span>
+        </a>
       </div>
+      <a class="self-banner" href="https://listen.unspeakablevice.tours/">
+        <span class="self-banner__meta"><span>04 · Self-guided</span><span>Coming soon</span></span>
+        <span class="self-banner__title">Self-guided audio tours</span>
+        <span class="self-banner__line">Walk the same stories on your own schedule, with audio at every&nbsp;stop.</span>
+        <span class="self-banner__go">Learn more <span aria-hidden="true">↗</span></span>
+      </a>
     </section>
 
     <section class="section">
       <h2 class="display">Partners</h2>
       <p class="measure">Local history non-profits work with us to workshop tour content, host additional programming, and market the tours to history-loving locals.</p>
       <div class="partner-logos">
-        <a href="https://www.sfhistory.org/"><img src="/assets/logos/sfhs.svg" alt="San Francisco Historical Society"></a>
-        <a href="https://www.tenderloinmuseum.org/"><img src="/assets/logos/tenderloin-museum.png" alt="Tenderloin Museum"></a>
-        <a href="https://www.glbthistory.org/"><img class="blend-lighten" src="/assets/logos/glbt-historical-society.png" alt="GLBT Historical Society"></a>
+        <a class="partner" href="https://www.sfhistory.org/">
+          <span class="partner__logo"><img class="partner--sfhs" src="/assets/logos/sfhs.svg" alt=""></span>
+          <span class="partner__name">San Francisco Historical Society</span><span class="partner__go" aria-hidden="true">↗</span>
+        </a>
+        <a class="partner" href="https://www.tenderloinmuseum.org/">
+          <span class="partner__logo"><img class="partner--tlm" src="/assets/logos/tenderloin-museum.png" alt=""></span>
+          <span class="partner__name">Tenderloin Museum</span><span class="partner__go" aria-hidden="true">↗</span>
+        </a>
+        <a class="partner" href="https://www.glbthistory.org/">
+          <span class="partner__logo"><img class="partner--glbt blend-lighten" src="/assets/logos/glbt-historical-society.png" alt=""></span>
+          <span class="partner__name">GLBT Historical Society</span><span class="partner__go" aria-hidden="true">↗</span>
+        </a>
       </div>
     </section>
 
@@ -74,21 +119,30 @@
       <div class="rounded"><img src="/assets/photos/home-rounded.jpg" alt="Guests raising a round of drinks together after a tour."></div>
     </div>
 
-    <section class="section" id="tickets">
-      <h2 class="display">How tickets work</h2>
+    <section class="section" id="how">
+      <h2 class="display">How tours work</h2>
       <dl class="def-list">
         <div class="def-row">
-          <dt>General admission</dt>
-          <dd>The standard ticket which covers a free drink at the end of your tour and helps cover costs of research, marketing, and hardship tickets for others.</dd>
+          <dt>Free museum visits</dt>
+          <dd>Show up early and survey our partner museums for&nbsp;free.</dd>
         </div>
         <div class="def-row">
-          <dt>Pay what you can</dt>
-          <dd>Cost should never keep anyone from their own history. If you’re experiencing hardship, choose this at checkout and name your price. No questions asked.</dd>
+          <dt>Explore a gayborhood</dt>
+          <dd>Learn lesser known histories about unsung&nbsp;heroes.</dd>
         </div>
         <div class="def-row">
-          <dt>Pay it forward</dt>
-          <dd>Add a donation that helps keep pay-what-you-can open on every tour.</dd>
+          <dt>Enjoy a drink</dt>
+          <dd>Each tour ends at a former or current gay bar and includes a free round in the spirit of queer community&#8209;building.</dd>
         </div>
+      </dl>
+    </section>
+
+    <section class="section" id="tickets" aria-labelledby="h-tickets">
+      <h2 class="opener"><span id="h-tickets">How tickets work</span></h2>
+      <dl class="ticket-cols">
+        <div><dt>General admission</dt><dd>The standard ticket which covers a free drink at the end of your tour and helps cover costs of research, marketing, and hardship tickets for&nbsp;others.</dd></div>
+        <div><dt>Pay what you&nbsp;can</dt><dd>Cost should never keep anyone from their own history. If you’re experiencing hardship, choose this at checkout and name your price. No questions&nbsp;asked.</dd></div>
+        <div><dt>Pay it forward</dt><dd>Add a donation that helps keep pay-what-you-can open on every&nbsp;tour.</dd></div>
       </dl>
     </section>
   </main>
@@ -99,7 +153,7 @@
       <img src="/assets/logo-mark.svg" alt="">
       <span class="logo-text">Unspeakable<br>Vice</span>
     </a>
-    <p>Contact: <a href="mailto:shawn@unspeakablevice.tours">shawn@unspeakablevice.tours</a> · <a href="https://www.instagram.com/unspeakable_vice" rel="me">Instagram</a> · © Unspeakable Vice</p>
+    <p>Contact: <a href="mailto:shawn@unspeakablevice.tours">shawn@unspeakablevice.tours</a> · <a href="https://www.instagram.com/unspeakable_vice" rel="me">Instagram</a> · © Unspeakable&nbsp;Vice</p>
   </footer>
   <script src="/js/main.js" defer></script>
 </body>

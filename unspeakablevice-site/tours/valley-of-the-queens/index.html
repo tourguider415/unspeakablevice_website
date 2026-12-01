@@ -6,12 +6,25 @@
   <title>Valley of the Queens — Queer History Walking Tour of the Tenderloin &amp; Polk</title>
   <meta name="description" content="Follow a radicalizing gay liberation movement as street queens, hustlers, and Christian ministers form an unlikely partnership and define queer resistance. A queer history walking tour of the Tenderloin and Polk Street, San Francisco.">
   <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#000000">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Unspeakable Vice">
   <meta property="og:title" content="Valley of the Queens">
   <meta property="og:description" content="A queer history walking tour of the Tenderloin and Polk Street.">
-  <meta property="og:image" content="/assets/photos/vq-hero.jpg">
   <meta property="og:url" content="https://unspeakablevice.tours/tours/valley-of-the-queens/">
+  <meta property="og:image" content="https://unspeakablevice.tours/assets/og/og-vq.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Valley of the Queens walking tour, Tenderloin &amp; Polk, 1945–1983, beside an archival photograph of demonstrators.">
+  <meta name="twitter:card" content="summary_large_image">
 </head>
-<body>
+<body class="tour tour--vq">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -31,109 +44,111 @@
   </header>
 
   <main id="main">
-    <div class="hero-band">
-      <div class="hero-panel hero-panel--ocre">
-        <img src="/assets/logos/valley-queens.svg" alt="Valley of the Queens">
+    <section class="tour-hero">
+      <p class="tour-hero__kicker kicker"><span class="n">02 / 03</span>The trilogy</p>
+      <div class="tour-hero__logo"><img style="view-transition-name: logo-vq" src="/assets/logos/valley-queens.svg" alt="Valley of the Queens"></div>
+      <div class="tour-hero__photo"><img src="/assets/photos/vq-hero.jpg" alt="A tour group in the Tenderloin."></div>
+      <div class="tour-hero__foot">
+        <p class="tour-hero__era">Tenderloin &amp; Polk<br>1945–1983</p>
+        <a class="btn-book" data-hero-cta href="https://events.humanitix.com/unspeakable-vice-valley-of-the-queens-1945-1983">Book a walk <span aria-hidden="true">→</span></a>
       </div>
-      <div class="hero-photo">
-        <img src="/assets/photos/vq-hero.jpg" alt="A tour group in the Tenderloin.">
-      </div>
-    </div>
-
-    <section class="statement">
-      <h1 class="hook">Follow a radicalizing gay liberation movement as “street queens,” hustlers, and Christian ministers form an unlikely partnership and define queer resistance.</h1>
-      <p class="measure">This tour includes a free round at the Cinch Saloon (the last gay bar on Polk St.) in the spirit of community building in queer spaces.</p>
-      <a class="btn-outline" href="https://events.humanitix.com/unspeakable-vice-valley-of-the-queens-1945-1983">Buy tickets</a>
     </section>
 
-    <section class="section section--right">
-      <h2 class="display">On this walk</h2>
-      <ul class="line-list">
-        <li>A New Year’s Day ball, a wall of police cameras, and the ministers who stepped in front of them.</li>
-        <li>The cafeteria where the coffee cups flew three years before Stonewall.</li>
-        <li>Twenty or thirty people walking the length of Polk Street. They called it Christopher Street West. You call it Pride.</li>
-        <li>The church that decided the neighborhood’s outcasts were its congregation.</li>
-      </ul>
-    </section>
-
-    <section class="section">
-      <h2 class="display">People you’ll meet</h2>
-      <dl class="def-list">
-        <div class="def-row">
-          <dt>Felicia “Flames” Elizondo</dt>
-          <dd>Compton’s veteran who kept the Tenderloin’s trans history alive for fifty years.</dd>
-        </div>
-        <div class="def-row">
-          <dt>The Vanguard youth</dt>
-          <dd>Street kids who organized, published, and swept Market Street with brooms to make a point.</dd>
-        </div>
-        <div class="def-row">
-          <dt>Rev. Cecil Williams and Janice Mirikitani</dt>
-          <dd>Social justice power couple whose radically inclusive view on faith made their ministry “the midwife of the modern LGBT movement.”</dd>
-        </div>
-        <div class="def-row">
-          <dt>Ray Broshears</dt>
-          <dd>Organizer of the first Pride march, complicated on purpose.</dd>
-        </div>
-        <div class="def-row">
-          <dt>Sylvester</dt>
-          <dd>Before the falsetto conquered disco, a Cockette in the Tenderloin.</dd>
-        </div>
-        <div class="def-row">
-          <dt>Hank Wilson</dt>
-          <dd>Selfless hero who used his hotels to house people living with AIDS</dd>
-        </div>
+    <section class="facts" aria-label="Tour details">
+      <!-- NOTE: Figma reads "About 90 minutes" but all prior copy (site, Humanitix) says 2 hours. Set to 2 hours; revert if the route was shortened. -->
+      <dl class="facts-list">
+        <div class="fact"><dt>Duration</dt><dd><strong>About 2 hours</strong>plus a free round&nbsp;after</dd></div>
+        <!-- TEMP START LOCATION (Tenderloin Museum under construction). To revert when it reopens, replace this fact with:
+             <div class="fact"><dt>Starts</dt><dd><strong>Tenderloin Museum</strong>398 Eddy&nbsp;St</dd></div>
+             and change the booking bar back to "Tenderloin Museum → Cinch Saloon". -->
+        <div class="fact"><dt>Starts</dt><dd><del class="fact-moved" aria-label="Previously Tenderloin Museum, 398 Eddy St"><strong>Tenderloin Museum</strong>398 Eddy&nbsp;St</del><strong>Geary &amp; Powell</strong>SW steps of Union Square while the museum is under&nbsp;construction</dd></div>
+        <div class="fact"><dt>Ends</dt><dd><strong>Cinch Saloon</strong>1723 Polk&nbsp;St</dd></div>
+        <div class="fact"><dt>Terrain</dt><dd><strong>No hills</strong>city&nbsp;sidewalks</dd></div>
+        <div class="fact"><dt>Good to know</dt><dd><strong>All ages</strong>21+ for the free round at the bar · heavy rain reschedules, tickets&nbsp;transfer</dd></div>
       </dl>
     </section>
 
-    <div class="photo-band">
-      <div><img src="/assets/photos/vq-wide.jpg" alt="Archival photograph from the Tenderloin."></div>
-      <div class="rounded"><img src="/assets/photos/vq-rounded.jpg" alt="Archival photograph of Tenderloin street life."></div>
-    </div>
+    <section class="statement statement--tour">
+      <h1 class="hook">Follow a radicalizing gay liberation movement as “street queens,” hustlers, and Christian ministers form an unlikely partnership and define queer&nbsp;resistance.</h1>
+      <div class="aside"><span class="kicker">Last stop</span><p class="measure">This tour includes a free round at the Cinch Saloon (the last gay bar on Polk St.) in the spirit of community building in queer&nbsp;spaces.</p></div>
+    </section>
 
-    <section class="section section--right">
-      <h2 class="display">Route &amp; logistics</h2>
-      <ul class="line-list">
-        <!-- NOTE: Figma reads "About 90 minutes" but all prior copy (site, Humanitix) says 2 hours. Set to 2 hours; revert if the route was shortened. -->
-        <li>About 2 hours, plus a free round of drinks afterward</li>
-        <li>Meets at the Tenderloin Museum, 398 Eddy St</li>
-        <li>Ends at the Cinch Saloon, 1723 Polk St</li>
-        <li>Terrain is city sidewalks with no hills</li>
-        <li>21+ · free round, one per guest · heavy rain reschedules, tickets transfer</li>
+    <section class="section" aria-labelledby="h-walk">
+      <h2 class="opener"><span><span id="h-walk">On this walk</span></span><span class="opener-meta" aria-hidden="true">4 of 9 stops</span></h2>
+      <ol class="stops">
+        <li class="stop">
+          <span class="stop-n" aria-hidden="true">02</span>
+          <p class="stop-text"><span class="stop-place">Eddy &amp; Taylor</span>The drag club that opened at 181 Eddy over police objections in 1954, and kept its stage lit for forty&nbsp;years.</p>
+        </li>
+        <li class="stop stop--fig">
+          <span class="stop-n" aria-hidden="true">04</span>
+          <p class="stop-text"><span class="stop-place">133 Turk</span>A hotel that charged queens extra for company, and became the classroom where they taught each other how to&nbsp;survive.</p>
+          <figure class="stop-fig"><img src="/assets/photos/vq-rounded.jpg" alt="Archival photograph of Tenderloin street life."></figure>
+        </li>
+        <li class="stop">
+          <span class="stop-n" aria-hidden="true">07</span>
+          <p class="stop-text"><span class="stop-place">McAllister &amp; Polk</span>A psychiatrists’ convention on how to “cure” homosexuality gets an unscheduled panel&nbsp;discussion.</p>
+        </li>
+        <li class="stop stop--fig">
+          <span class="stop-n" aria-hidden="true">09</span>
+          <p class="stop-text"><span class="stop-place">Myrtle &amp; Larkin</span>The city’s oldest gay bar, written up for raids as early as 1911, and the potlucks that earned it a plaque from Harvey&nbsp;Milk.</p>
+          <figure class="stop-fig"><img src="/assets/photos/vq-wide.jpg" alt="Archival photograph from the Tenderloin."></figure>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section vqmap" id="map" aria-labelledby="h-map">
+      <h2 class="opener"><span id="h-map">The Valley, year by year</span><span class="opener-meta" aria-hidden="true">158 places · 1935–today</span></h2>
+      <p class="vqmap__intro">Every queer bar, bathhouse, bookstore and hangout we’ve found in the Tenderloin and on Polk Street. Drag the years and watch the Valley fill in, then empty&nbsp;out.</p>
+      <div class="vqmap__wrap" data-vq-map="/data/vq-map.json" data-vq-label="Map of queer bars and businesses in the Tenderloin and Polk Street, by year">
+        <div class="vqmap__map"><noscript>The interactive map needs JavaScript.</noscript></div>
+        <div class="vqmap__panel"></div>
+      </div>
+      <p class="vqmap__credit">Addresses and streets: DataSF. See one missing? <a href="mailto:shawn@unspeakablevice.tours">Tell us</a>.</p>
+    </section>
+    <script src="/js/vq-map.js" defer></script>
+
+    <section class="section" aria-labelledby="h-people">
+      <h2 class="opener"><span><span id="h-people">People you’ll meet</span></span><span class="opener-meta" aria-hidden="true">6 people</span></h2>
+      <ul class="people">
+        <li class="person"><h3>Felicia “Flames” Elizondo</h3><p>Compton’s veteran who kept the Tenderloin’s trans history alive for fifty&nbsp;years.</p></li>
+        <li class="person"><h3>The Vanguard youth</h3><p>Street kids who organized, published, and swept Market Street with brooms to make a&nbsp;point.</p></li>
+        <li class="person"><h3>Rev. Cecil Williams and Janice&nbsp;Mirikitani</h3><p>Social justice power couple whose radically inclusive view on faith made their ministry “the midwife of the modern LGBT&nbsp;movement.”</p></li>
+        <li class="person"><h3>Ray Broshears</h3><p>Organizer of the first Pride march, complicated on&nbsp;purpose.</p></li>
+        <li class="person"><h3>Sylvester</h3><p>Before the falsetto conquered disco, a Cockette in the&nbsp;Tenderloin.</p></li>
+        <li class="person"><h3>Hank Wilson</h3><p>Selfless hero who used his hotels to house people living with&nbsp;AIDS.</p></li>
       </ul>
     </section>
 
-    <aside class="trilogy-band">
-      <p class="hook">This is the middle of the story.</p>
-      <div class="trilogy-links">
-        <div class="trilogy-link">
-          <p><a href="/tours/castro-on-fire/">It continues in the Castro with Castro on Fire. →</a></p>
-          <a class="btn-outline" href="/tours/castro-on-fire/">Learn more</a>
-        </div>
-        <div class="trilogy-link">
-          <p><a href="/tours/north-beach/">← It is preceded by Unspeakable Vice in North Beach</a></p>
-          <a class="btn-outline" href="/tours/north-beach/">Learn more</a>
-        </div>
+    <section class="section trilogy" aria-labelledby="h-trilogy">
+      <h2 class="opener"><span><span id="h-trilogy">The trilogy</span></span><span class="opener-meta" aria-hidden="true">1770–1989</span></h2>
+      <p class="hook">This is the middle of the&nbsp;story.</p>
+      <div class="timeline" role="list" aria-label="The trilogy, 1770 to 1989">
+        <a class="era" role="listitem" style="--l:0;--w:60;--row:0" href="/tours/north-beach/"><span>Unspeakable Vice: North Beach</span><span class="era-years">1770–1961</span></a>
+        <span class="era is-here" role="listitem" style="--l:37.14;--w:54.29;--row:1" aria-current="page"><span>Valley of the Queens</span><span class="era-years">You are here · 1945–1983</span></span>
+        <a class="era era--end" role="listitem" style="--l:85.71;--w:14.29;--row:2" href="/tours/castro-on-fire/"><span>Castro on Fire</span><span class="era-years">1979–1989</span></a>
       </div>
-    </aside>
+      <div class="timeline-ticks" aria-hidden="true"><span style="--l:0">1770</span><span style="--l:13.94">1849</span><span style="--l:24">1906</span><span style="--l:37.14">1945</span><span style="--l:71.43">1969</span><span style="--l:100">1989</span></div>
+      <nav class="trilogy-nav" aria-label="Trilogy">
+        <a class="prev" href="/tours/north-beach/"><span class="dir">← Before</span><span class="name">North Beach</span><span class="years">1770–1961</span></a>
+        <a class="next" href="/tours/castro-on-fire/"><span class="dir">After →</span><span class="name">Castro on Fire</span><span class="years">1979–1989</span></a>
+      </nav>
+    </section>
 
-    <section class="section" id="tickets">
-      <h2 class="display">How tickets work</h2>
-      <dl class="def-list">
-        <div class="def-row">
-          <dt>General admission</dt>
-          <dd>The standard ticket which covers a free drink at the end of your tour and helps cover costs of research, marketing, and hardship tickets for others.</dd>
-        </div>
-        <div class="def-row">
-          <dt>Pay what you can</dt>
-          <dd>Cost should never keep anyone from their own history. If you’re experiencing hardship, choose this at checkout and name your price. No questions asked.</dd>
-        </div>
-        <div class="def-row">
-          <dt>Pay it forward</dt>
-          <dd>Add a donation that helps keep pay-what-you-can open on every tour.</dd>
-        </div>
+    <section class="section" id="tickets" aria-labelledby="h-tickets">
+      <h2 class="opener"><span><span id="h-tickets">How tickets work</span></span></h2>
+      <dl class="ticket-cols">
+        <div><dt>General admission</dt><dd>The standard ticket which covers a free drink at the end of your tour and helps cover costs of research, marketing, and hardship tickets for&nbsp;others.</dd></div>
+        <div><dt>Pay what you&nbsp;can</dt><dd>Cost should never keep anyone from their own history. If you’re experiencing hardship, choose this at checkout and name your price. No questions&nbsp;asked.</dd></div>
+        <div><dt>Pay it forward</dt><dd>Add a donation that helps keep pay-what-you-can open on every&nbsp;tour.</dd></div>
       </dl>
     </section>
+
+    <section class="section" id="audio-tour" aria-labelledby="h-audio">
+      <h2 class="opener"><span id="h-audio">Self-guided audio tour</span></h2>
+      <div data-uv-audio="valley-of-the-queens"></div>
+    </section>
+    <script src="https://listen.unspeakablevice.tours/embed.js" defer></script>
   </main>
 
   <footer class="site-footer">
@@ -142,9 +157,17 @@
       <img src="/assets/logo-mark.svg" alt="">
       <span class="logo-text">Unspeakable<br>Vice</span>
     </a>
-    <p>Contact: <a href="mailto:shawn@unspeakablevice.tours">shawn@unspeakablevice.tours</a> · <a href="https://www.instagram.com/unspeakable_vice" rel="me">Instagram</a> · © Unspeakable Vice</p>
+    <p>Contact: <a href="mailto:shawn@unspeakablevice.tours">shawn@unspeakablevice.tours</a> · <a href="https://www.instagram.com/unspeakable_vice" rel="me">Instagram</a> · © Unspeakable&nbsp;Vice</p>
   </footer>
-  <a class="book-fab" href="https://events.humanitix.com/unspeakable-vice-valley-of-the-queens-1945-1983">Book</a>
+  <div class="bookbar" role="region" aria-label="Book this tour">
+    <p class="bookbar-meta"><strong>Valley of the Queens</strong><span>About 2 hours</span><span>Union Square → Cinch Saloon</span><!-- TEMP: revert to "Tenderloin Museum → Cinch Saloon" --></p>
+    <a class="btn-book" href="https://events.humanitix.com/unspeakable-vice-valley-of-the-queens-1945-1983">Book <span aria-hidden="true">→</span></a>
+  </div>
+  <!-- Tour song: Apple Music preview clip. data-start = seconds into the clip to begin,
+       data-length = seconds to play, data-fade = fade-out seconds. -->
+  <audio id="tour-song" crossorigin="anonymous" preload="none" src="https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/30/e9/2a/30e92a15-050d-b3b2-3a26-fd02466c6de6/mzaf_6133921904415988816.plus.aac.p.m4a"
+         data-start="3" data-length="15" data-fade="3"
+         data-credit="Donna Summer, “Love to Love You Baby”" data-link="https://music.apple.com/us/album/love-to-love-you-baby/1423290574?i=1423290771"></audio>
   <script src="/js/main.js" defer></script>
 </body>
 </html>
