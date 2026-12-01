@@ -1,0 +1,9 @@
+/* The tour soundtrack is separate from the self-guided audio tour. */
+.uv-tour-links { display: flex; flex-wrap: wrap; gap: 0 24px; }
+.uv-tour-links a, .tour-playlist__link { gap: .35em; }
+.tour-playlist { scroll-margin-block-start: 12px; }
+.tour-playlist__body { grid-column: 1 / -1; width: 100%; max-width: var(--measure, 720px); min-width: 0; }
+.tour-playlist__body p { max-width: 65ch; line-height: 1.4; margin-bottom: var(--space-group, 24px); }
+.tour-playlist__body iframe { display: block; width: 100%; border: 0; border-radius: 12px; }
+.tour-playlist__link { display: inline-flex; min-height: 44px; align-items: center; font-size: var(--text-small, 16px); text-underline-offset: .2em; margin-top: 6px; }
+.tour-playlist__link:hover { color: var(--ocre, #f16852); }
