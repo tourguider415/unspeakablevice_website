@@ -1,0 +1,25 @@
+/* Further reading & watching — uses the tour-page grid and color tokens. */
+.section > .uv-reading-jump { grid-column: 1 / -1; justify-self: start; }
+.uv-reading-jump, .uv-reading a { text-decoration: underline; text-underline-offset: .2em; }
+.uv-reading-jump { font-size: var(--text-small, 16px); }
+.uv-reading-jump a, .uv-reading__download { display: inline-flex; align-items: center; min-height: 44px; }
+.uv-reading-jump a:hover, .uv-reading a:hover { color: var(--ocre, #f16852); }
+.uv-reading { scroll-margin-block-start: 12px; }
+.uv-reading__body { grid-column: 1 / -1; min-width: 0; }
+.uv-reading__tip { max-width: 66ch; font-size: clamp(18px, 2.1vw, 25px); line-height: 1.35; }
+.uv-reading__body details { margin-top: clamp(24px, 3vw, 40px); border-block: 1px solid var(--white-faint, #403b39); }
+.uv-reading__body summary { padding: 14px 0; min-height: 44px; cursor: pointer; font-weight: 800; }
+.uv-reading__body summary:hover, .uv-reading__body summary::marker { color: var(--ocre, #f16852); }
+.uv-reading__groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter, 24px); padding: 8px 0 26px; }
+.uv-reading__groups h3 { margin: 16px 0 10px; font-size: 20px; font-weight: 800; }
+.uv-reading__list { margin: 0; padding: 0; list-style: none; }
+.uv-reading__list li { padding: 12px 0; border-top: 1px solid var(--white-faint, #403b39); overflow-wrap: anywhere; }
+.uv-reading__list p { margin: 0; font-size: var(--text-small, 16px); line-height: 1.4; }
+.uv-reading__list p + p { margin-top: 5px; }
+.uv-reading__list a { font-weight: 800; }
+.uv-reading__list .uv-reading__meta { color: var(--white-dim, #beb1ad); }
+.uv-reading__file { margin: 10px 0 0; }
+.uv-reading__download { font-size: var(--text-small, 16px); font-weight: 800; }
+@media (max-width: 780px) {
+  .uv-reading__groups { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+}
