@@ -7,3 +7,18 @@
 .tour-playlist__body iframe { display: block; width: 100%; border: 0; border-radius: 12px; }
 .tour-playlist__link { display: inline-flex; min-height: 44px; align-items: center; font-size: var(--text-small, 16px); text-underline-offset: .2em; margin-top: 6px; }
 .tour-playlist__link:hover { color: var(--ocre, #f16852); }
+
+/* Two-column soundtrack on wide screens. Keep the smaller layout as-is. */
+@media (min-width: 1200px) {
+  .tour-playlist__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    grid-template-rows: auto 1fr;
+    column-gap: var(--gutter, 32px);
+    row-gap: 10px;
+    max-width: none;
+  }
+  .tour-playlist__body p { grid-area: 1 / 1; margin-bottom: 0; }
+  .tour-playlist__body iframe { grid-area: 1 / 2 / 3 / 3; }
+  .tour-playlist__link { grid-area: 2 / 1; place-self: start; margin-top: 0; }
+}
