@@ -20,19 +20,18 @@
   const sheet = document.createElement('div');
   sheet.className = 'mnav'; sheet.id = 'mnav';
   sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-modal', 'true'); sheet.setAttribute('aria-label', 'Menu');
-  const tourItems = navLinks.filter(a => TOURS[a.getAttribute('href')]).map(a => {
-    const [meta, years] = TOURS[a.getAttribute('href')];
-    const name = a.textContent.split(':')[0].trim();
-    const cur = a.getAttribute('aria-current') ? ' aria-current="page"' : '';
-    return `<li><a href="${a.getAttribute('href')}"${cur}><span class="mnav__meta"><span>${meta}</span><span>${years}</span></span><span class="mnav__name">${name}</span><span class="mnav__go" aria-hidden="true">→</span></a></li>`;
+  const titles = ['Unspeakable Vice', 'Valley of the Queens', 'Castro on Fire'];
+  const tourItems = Object.entries(TOURS).map(([href, [meta, years]], index) => {
+    const cur = location.pathname === href ? ' aria-current="page"' : '';
+    return `<li><a href="${href}"${cur}><span class="mnav__meta"><span>${meta}</span><span>${years}</span></span><span class="mnav__name">${titles[index]}</span><span class="mnav__go" aria-hidden="true">→</span></a></li>`;
   }).join('');
-  const about = navLinks.find(a => a.getAttribute('href') === '/about/');
   const logo = document.querySelector('.site-header .logo-lockup');
   sheet.innerHTML = `<div class="mnav__top">${logo ? logo.outerHTML : ''}<button class="mnav__close" type="button">Close</button></div>
-    <p class="mnav__label">Walking tours · a trilogy</p>
+    <nav class="mnav__primary" aria-label="Main"></nav>
+    <p class="mnav__label">The walking tour trilogy</p>
     <ul class="mnav__list">${tourItems}</ul>
-    ${about ? `<a class="mnav__about" href="/about/"${about.getAttribute('aria-current') ? ' aria-current="page"' : ''}><span>About</span><span aria-hidden="true">→</span></a>` : ''}
     <p class="mnav__foot">Questions? <a href="mailto:shawn@unspeakablevice.tours">shawn@unspeakablevice.tours</a></p>`;
+  sheet.querySelector('.mnav__primary').replaceChildren(...navLinks.map(link => link.cloneNode(true)));
   document.body.append(sheet);
   let opener = null;
   function openMenu(btn) {
@@ -47,6 +46,9 @@
     opener?.focus();
   }
   sheet.querySelector('.mnav__close').addEventListener('click', closeMenu);
+  sheet.querySelector('.mnav__primary a[href="/#tours"]')?.addEventListener('click', () => {
+    if (location.pathname === '/') closeMenu();
+  });
   sheet.addEventListener('keydown', e => {
     if (e.key === 'Escape') closeMenu();
     if (e.key === 'Tab') {   // keep focus inside the sheet while it's open
